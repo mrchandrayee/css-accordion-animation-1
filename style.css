@@ -1,0 +1,144 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --header-bg: #101010;
+  --header-accent: #a6d84b;
+  --accordion-bg: #444;
+  --accordion-hover: #555;
+  --content-bg: #f0f0f0;
+  --text: #222;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #fff;
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.topbar {
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  background: var(--header-bg);
+}
+
+.topbar h1 {
+  margin: 0;
+  color: var(--header-accent);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.page {
+  width: min(100% - 32px, 620px);
+  margin: 46px auto 0;
+}
+
+.accordion {
+  width: 100%;
+}
+
+/* Hide the checkbox while keeping it keyboard accessible */
+.accordion input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.accordion label {
+  display: block;
+  background: var(--accordion-bg);
+  color: #fff;
+  padding: 15px 20px;
+  cursor: pointer;
+  position: relative;
+  font-size: 15px;
+  font-weight: bold;
+  transition: background 0.3s;
+  user-select: none;
+}
+
+.accordion label:hover,
+.accordion input:focus-visible + label {
+  background: var(--accordion-hover);
+}
+
+.accordion input:focus-visible + label {
+  outline: 2px solid #8dbb36;
+  outline-offset: 2px;
+}
+
+/* Arrow indicator */
+.accordion label::after {
+  content: "▼";
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 11px;
+  transition: transform 0.3s;
+}
+
+/* Rotate arrow when open */
+.accordion input:checked + label::after {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+/* Accordion content box */
+.accordion .content {
+  max-height: 0;
+  overflow: hidden;
+  background: var(--content-bg);
+  padding: 0 20px;
+  transition: max-height 0.5s ease, padding 0.5s ease;
+}
+
+/* Show content on check */
+.accordion input:checked ~ .content {
+  max-height: 300px;
+  padding: 15px 20px;
+}
+
+.accordion .content p {
+  margin: 0;
+  line-height: 1.55;
+  font-size: 14px;
+}
+
+.accordion-item + .accordion-item {
+  margin-top: 5px;
+}
+
+.note {
+  margin: 18px 0 0;
+  color: #888;
+  font-size: 12px;
+  text-align: center;
+}
+
+footer {
+  margin: 60px auto 20px;
+  text-align: center;
+  color: #999;
+  font: 10px ui-monospace, monospace;
+  letter-spacing: 1.4px;
+}
+
+@media (max-width: 480px) {
+  .topbar { min-height: 52px; padding: 0 14px; }
+  .topbar h1 { font-size: 17px; }
+  .page { margin-top: 28px; }
+  .accordion label { padding: 14px 16px; }
+  .accordion label::after { right: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

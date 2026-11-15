@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101010">
+  <title>CSS Accordion Animation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>CSS Accordion Animation</h1>
+  </header>
+
+  <main class="page">
+    <section class="accordion" aria-label="Animated accordion">
+      <div class="accordion-item">
+        <input type="checkbox" id="acc1">
+        <label for="acc1">Section 1</label>
+        <div class="content">
+          <p>This is the content of section 1. You can add more HTML elements here.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <input type="checkbox" id="acc2">
+        <label for="acc2">Section 2</label>
+        <div class="content">
+          <p>This is the content of section 2. Smooth animation with max-height!</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <input type="checkbox" id="acc3">
+        <label for="acc3">Section 3</label>
+        <div class="content">
+          <p>Section 3 can contain images, links, or any HTML you like.</p>
+        </div>
+      </div>
+    </section>
+    <p class="note">Select a section to expand or collapse its content.</p>
+  </main>
+  <footer>PURE HTML · CSS · NO LIBRARIES REQUIRED</footer>
+</body>
+</html>
